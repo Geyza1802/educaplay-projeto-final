@@ -1,5 +1,230 @@
-🌸 EducaPlay — Pedagogia Gamificada (Projeto Final)Plataforma educacional interativa multidisciplinar voltada para crianças de 3 a 7 anos, desenvolvida com Angular e Node.js, unindo Alfabetização, Matemática e Cidadania com acompanhamento pedagógico em tempo real e controle parental (Timer SBP).👥 Equipe (PDS 2.0)Ana Flávia MoisésNívea AvelinoGeyza Gonçalves✨ Identidade Visual & EstéticaEstilo: Kawaii Soft Pastel 🌸✨Paleta de Cores: Tons pastéis suaves (Rosa pastel #ffb7c5, Azul céu #7bdff2, Lilás #b28dff, Amarelo suave #ffe066).Design System: Cartões flutuantes estilo nuvem translúcida com efeito Glassmorphism (backdrop-filter: blur), bordas arredondadas e ícones coloridos adequados ao toque infantil (360px a 1920px).Mascote e Logo: Um cérebro fofinho com óculos e livro, que acompanha e incentiva a criança pela plataforma.Números e Símbolos: Ilustrações próprias desenvolvidas exclusivamente para o projeto.🎮 Funcionalidades Principais & Trilhas de Aprendizagem👧 Perfil InfantilAcesso descomplicado: Entrada rápida pelo nome, sem necessidade de senha.📚 Módulo de Alfabetização (US03): Minigames de associação de vogais, fonemas e junção de sílabas. Conta com reforço positivo sonoro e dica visual (resposta piscando após 3 erros seguidos, sem punição).🔢 Desafios de Matemática (US04): Quests interativas de contagem visual de objetos para compreender as 4 operações básicas (adição, subtração, multiplicação e divisão) e geometria.🌟 Trilha da Cidadania (US05): Mini-histórias interativas e ilustradas sobre valores éticos e morais, respeito, diversidade e cuidado com o meio ambiente.⭐ Pontuação e Avatar (US07 & US08): Sistema de estrelas acumuladas em tempo real (100% de acertos = +3 estrelas) para desbloquear itens e personalizar o avatar.⏳ Tempo Saudável de Uso — Timer SBP (US02): Temporizador baseado nas recomendações da Sociedade Brasileira de Pediatria, com bloqueio preciso em ≤ 1s e tela amigável de descanso.👨‍👩‍👧 Perfil do ResponsávelSegurança & LGPD (US01 & RNF01): Acesso protegido por e-mail, senha (hash bcrypt) e PIN parental; dados das crianças armazenados de forma segura.Cadastro de Perfis (US01): Gestão de múltiplos perfis infantis com validação de faixa etária (3 a 7 anos).Dashboard Pedagógico (US06): Gráfico de acertos por módulo (Alfabetização, Matemática e Cidadania) e monitoramento do tempo diário/semanal de uso.🛠️ Tecnologias UtilizadasFrontendAngular (Standalone Components & Signals) e TypeScriptHTML5 e CSS3 (Flexbox, Grid, Glassmorphism e Animações CSS)Arquitetura CSS global centralizada e responsivaBackendNode.js + ExpressSQLite embutido do Node (node:sqlite)bcryptjs (hash de senhas) e cors🚀 Como Rodar o ProjetoRequisito: Node.js 22.13 ou superior.Caso o repositório possua pasta dupla, execute os comandos na pasta interna, onde ficam o package.json e o angular.json (frontend) ou o index.js (backend).1. Backend (porta 3000)npm install
-npm start
-2. Frontend (porta 4200)npm install
-ng serve
-Depois, abra http://localhost:4200 no navegador.🔑 Login de TestePerfilDadosResponsávele-mail: responsavel@email.com · senha: 12345678 · PIN: 1234Criançaqualquer nome cadastrado (exemplo: Lucas)Para resetar o banco de dados ao estado inicial: pare o backend, apague o arquivo educaplay.db e inicie novamente.🔌 Rotas da APIMétodoRotaDescriçãoPOST/api/responsaveisCadastro do responsávelPOST/api/responsaveis/loginLogin (e-mail, senha e PIN)GET/api/responsaveis/:id/perfisLista os perfis infantis do responsávelPOST/api/perfis/entrarEntrada da criança pelo nomePOST/api/sessoesInicia uma sessão de usoPUT/api/sessoes/:idAtualiza o tempo da sessão (Timer SBP)POST/api/perfis/:id/desafiosRegistra o resultado de um desafio (acertos, erros e estrelas)GET/api/perfis/:id/progressoConsulta o progresso geral do perfilGET/api/perfis/:id/relatorioRetorna o relatório pedagógico completo🗄️ Banco de DadosTabelas: responsavel, perfil_infantil, registro_sessao, progresso_matematica, progresso_alfabetizacao, progresso_cidadania e desafio.📋 Backlog & Status do Projeto (PDS 2.0)IDUser Story / RequisitoPrioridadeSituaçãoUS01Cadastro de Perfis (3–7 anos + PIN parental)🔴 Alta🚧 Em expansãoUS02Timer SBP (bloqueio ≤ 1s e descanso)🔴 Alta🚧 Em desenvolvimentoUS03Módulo de Alfabetização (sílabas e fonemas)🔴 Alta🚧 Em desenvolvimentoUS04Desafios de Matemática (4 operações visuais)🔴 Alta✅ Base pronta / expandindoUS05Trilha da Cidadania (ética, respeito e ambiente)🔴 Alta🚧 Em desenvolvimentoUS06Dashboard Pedagógico e Relatório de Sessão🟡 Média✅ Base pronta / integrandoUS07Pontuação e Recompensas (estrelas em tempo real)🟡 Média🚧 Em desenvolvimentoUS08Customização de Avatar🟢 Baixa
+# 🎓 EducaPlay: Pedagogia Gamificada
+
+> Projeto de Desenvolvimento de Software (PDS)
+
+O **EducaPlay** é uma plataforma educativa gamificada para crianças de **3 a 7 anos**. Ela une alfabetização, matemática e educação para a cidadania em minigames lúdicos, com controle de tempo de tela para os responsáveis e acompanhamento pedagógico do progresso da criança.
+
+## 👩‍💻 Equipe
+
+- Ana Flávia Moisés
+- Nívea Avelino
+- Geyza Gonçalves
+
+## 📑 Sumário
+
+1. [Classificação dos Requisitos](#-classificação-dos-requisitos)
+2. [Backlog: 8 User Stories](#-backlog--8-user-stories)
+3. [Requisitos Não Funcionais](#-requisitos-não-funcionais)
+4. [Diagrama de Casos de Uso](#-diagrama-de-casos-de-uso)
+5. [Resumo de Prioridades](#-resumo-de-prioridades-do-backlog)
+
+---
+
+## 📋 Classificação dos Requisitos
+
+### Requisitos Funcionais (RF)
+
+- Cadastro de perfis
+- Controle de temporizador (SBP)
+- Minigame de alfabetização
+- Minigame de matemática
+- Trilha da cidadania
+- Dashboard de progresso
+- Sistema de recompensas
+- Seleção de avatares
+
+### Requisitos Não Funcionais (RNF)
+
+- Segurança e privacidade (LGPD)
+- Interface responsiva (360px–1920px)
+- Desempenho do timer (≤ 1s de latência)
+
+---
+
+## 📝 Backlog – 8 User Stories
+
+Histórias no formato **Como / Quero / Para**, com cenários BDD.
+
+### US01 · Cadastro de Perfis
+
+| | |
+|---|---|
+| **Como** | Pai/mãe preocupado com a rotina |
+| **Quero** | Cadastrar o perfil do filho com faixa etária |
+| **Para** | Filtrar conteúdos adequados ao nível de desenvolvimento |
+
+**Cenários BDD:**
+- ✅ Cadastro com nome + idade (3–7 anos)
+- ✅ Validação: idade fora do escopo → mensagem
+- ✅ PIN dos pais protege a área de edição
+
+### US02 · Timer SBP
+
+| | |
+|---|---|
+| **Como** | Responsável que segue orientações de saúde |
+| **Quero** | Timer que trava o app após o limite |
+| **Para** | Evitar uso excessivo e prejudicial de telas |
+
+**Cenários BDD:**
+- ✅ Bloqueio em ≤ 1s ao atingir o limite
+- ✅ Animação amigável de descanso exibida
+- ✅ Fechar/reabrir retorna ao bloqueio (PIN)
+
+### US03 · Módulo de Alfabetização
+
+| | |
+|---|---|
+| **Como** | Criança em fase de alfabetização |
+| **Quero** | Minigames de associação de vogais e fonemas |
+| **Para** | Expandir vocabulário aprendendo brincando |
+
+**Cenários BDD:**
+- ✅ Acerto → som alegre + pontos computados
+- ✅ 3 erros seguidos → resposta piscando (sem punição)
+- ✅ Timer SBP → fase e pontuação salvas automaticamente
+
+### US04 · Desafios de Matemática
+
+| | |
+|---|---|
+| **Como** | Criança explorando raciocínio lógico |
+| **Quero** | Quests de contagem interativa de objetos |
+| **Para** | Compreender as 4 operações básicas visualmente |
+
+**Cenários BDD:**
+- ✅ Quests de contagem visual e interativa
+- ✅ Progressão adequada à faixa etária
+- ✅ Feedback imediato a cada resposta
+
+### US05 · Trilha da Cidadania
+
+| | |
+|---|---|
+| **Como** | Pai/mãe que educa além das matérias básicas |
+| **Quero** | Mini-histórias sobre respeito e meio ambiente |
+| **Para** | Filho desenvolva valores de cidadania desde cedo |
+
+**Cenários BDD:**
+- ✅ Mini-histórias interativas e ilustradas
+- ✅ Temas: respeito, meio ambiente, diversidade
+- ✅ Progresso salvo por perfil infantil
+
+### US06 · Dashboard Pedagógico
+
+| | |
+|---|---|
+| **Como** | Pai/mãe que apoia a aprendizagem |
+| **Quero** | Relatório de acertos e tempo de uso do filho |
+| **Para** | Identificar onde a criança precisa de mais estímulo |
+
+**Cenários BDD:**
+- ✅ Gráfico de acertos por módulo
+- ✅ Tempo total de uso diário/semanal
+- ✅ Sincronização com pontuação em tempo real
+
+### US07 · Pontuação e Recompensas
+
+| | |
+|---|---|
+| **Como** | Criança jogando a plataforma |
+| **Quero** | Ganhar estrelas ao concluir missões educativas |
+| **Para** | Manter-se motivada a progredir nos estudos |
+
+**Cenários BDD:**
+- ✅ 100% de acertos → +3 estrelas ao saldo
+- ✅ 5 estrelas + 2 novas → saldo = 7 imediato
+- ✅ Pontuação refletida em tempo real no Dashboard
+
+### US08 · Customização de Avatar
+
+| | |
+|---|---|
+| **Como** | Criança usuária do aplicativo |
+| **Quero** | Personalizar personagem com pontos ganhos |
+| **Para** | Expressar identidade no ambiente digital seguro |
+
+**Cenários BDD:**
+- ✅ Itens desbloqueáveis via pontos acumulados
+- ✅ Prévia do avatar antes de confirmar mudança
+- ✅ Personalização salva no perfil infantil
+
+---
+
+## 🛡️ Requisitos Não Funcionais
+
+| ID | Requisito | Descrição |
+|---|---|---|
+| **RNF01** | 🔒 Segurança & Privacidade (LGPD) | Dados das crianças (nomes, idades, desempenho) armazenados com criptografia. Nenhum dado sensível exposto a terceiros. |
+| **RNF02** | 📱 Usabilidade & Design Responsivo | Interface adaptável de 360px a 1920px. Botões e mecânicas com tamanho adequado ao toque infantil. Ícones coloridos em vez de textos densos. |
+| **RNF03** | ⏱️ Desempenho do Timer SBP | Temporizador de tela com latência máxima de 1 segundo. Bloqueio acontece de forma precisa e sem atrasos no tempo configurado pelos pais. |
+
+---
+
+## 🧩 Diagrama de Casos de Uso
+
+**Atores:** Responsável e Criança  |  **Sistema:** EducaPlay
+
+```mermaid
+flowchart LR
+    R(["👤 Responsável"])
+    C(["🧒 Criança"])
+
+    subgraph EducaPlay
+        UC1([Cadastrar Perfil Infantil])
+        UC2([Configurar Temporizador])
+        UC3([Visualizar Dashboard Pedagógico])
+        UC4([Jogar Módulo de Alfabetização])
+        UC5([Jogar Desafios de Matemática])
+        UC6([Jogar Trilha da Cidadania])
+        UC7([Acumular Pontuação])
+        UC8([Customizar Avatar])
+    end
+
+    R --- UC1
+    R --- UC2
+    R --- UC3
+    C --- UC4
+    C --- UC5
+    C --- UC6
+    C --- UC7
+    C --- UC8
+```
+
+| Ator | Casos de uso |
+|---|---|
+| **Responsável** | Cadastrar perfil infantil · Configurar temporizador · Visualizar dashboard pedagógico |
+| **Criança** | Jogar módulo de alfabetização · Jogar desafios de matemática · Jogar trilha da cidadania · Acumular pontuação · Customizar avatar |
+
+---
+
+## 🎯 Resumo de Prioridades do Backlog
+
+| Prioridade | User Stories |
+|---|---|
+| 🔴 **Alta** | US01 – Cadastro de Perfis<br>US02 – Timer SBP<br>US03 – Módulo de Alfabetização<br>US04 – Desafios de Matemática<br>US05 – Trilha da Cidadania |
+| 🟡 **Média** | US06 – Dashboard Pedagógico<br>US07 – Pontuação e Recompensas |
+| 🟢 **Baixa** | US08 – Customização de Avatar |
+
+### Estatísticas do backlog
+
+| Prioridade | Quantidade | % |
+|---|---|---|
+| 🔴 Alta | 5 | 62,5% |
+| 🟡 Média | 2 | 25% |
+| 🟢 Baixa | 1 | 12,5% |
+| **Total** | **8** | **100%** |
+
+---
+
+## 📚 Glossário
+
+- **SBP:** Sociedade Brasileira de Pediatria (referência para o controle de tempo de tela)
+- **LGPD:** Lei Geral de Proteção de Dados
+- **BDD:** Behavior-Driven Development (cenários de comportamento)
+- **RF / RNF:** Requisitos Funcionais / Requisitos Não Funcionais
+- **US:** User Story
+
+---
+
+<p align="center">Feito com 💜 por Geyza, Jayane e Karina</p>
