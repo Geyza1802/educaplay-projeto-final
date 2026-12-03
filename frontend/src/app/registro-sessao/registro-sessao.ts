@@ -28,7 +28,7 @@ export class RegistroSessaoComponent implements OnInit {
       this.carregar(crianca.idPerfil);
     } else if (responsavel) {
       this.relatorioService.listarPerfis(responsavel.idResponsavel).subscribe({
-        next: perfis => {
+        next: (perfis: any) => {
           if (perfis.length > 0) {
             this.carregar(perfis[0].idPerfil);
           } else {
@@ -44,7 +44,7 @@ export class RegistroSessaoComponent implements OnInit {
 
   private carregar(idPerfil: number): void {
     this.relatorioService.buscarRelatorio(idPerfil).subscribe({
-      next: r => this.relatorio.set(r),
+      next: (r: any) => this.relatorio.set(r),
       error: () => this.mensagem.set('Não consegui carregar o relatório. Verifique se o backend está ligado.')
     });
   }
@@ -55,6 +55,8 @@ export class RegistroSessaoComponent implements OnInit {
     if (materia.startsWith('Multipli')) return '✖️';
     if (materia.startsWith('Divis')) return '➗';
     if (materia.startsWith('Compara')) return '⚖️';
+    if (materia.startsWith('Portugu') || materia.startsWith('Alfabet')) return '📚';
+    if (materia.startsWith('Cidadan')) return '🌟';
     return '📐';
   }
 }

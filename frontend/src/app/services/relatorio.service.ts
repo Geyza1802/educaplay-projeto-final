@@ -1,33 +1,21 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { API_URL } from './api.config';
-
-export interface DiaHistorico {
-  data: string;
-  total: number;
-  acertos: number;
-  pontos: number;
-  precisaoPct: number | null;
-}
-
-export interface SessaoHistorico {
-  inicio: string;
-  tempoMin: number;
-}
-
-export interface Historico {
-  dias: DiaHistorico[];
-  sessoes: SessaoHistorico[];
-}
+import { Relatorio } from '../models/relatorio.model';
 
 @Injectable({
   providedIn: 'root'
 })
-export class HistoricoService {
+export class RelatorioService {
+  private apiUrl = 'http://localhost:8080/api'; // Ajusta para a porta do teu backend se necessário
+
   constructor(private http: HttpClient) {}
 
-  buscarHistorico(idPerfil: number): Observable<Historico> {
-    return this.http.get<Historico>(`${API_URL}/perfis/${idPerfil}/historico`);
+  listarPerfis(idResponsavel: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/responsaveis/${idResponsavel}/perfis`);
+  }
+
+  buscarRelatorio(idPerfil: number): Observable<Relatorio> {
+    return this.http.get<Relatorio>(`${this.apiUrl}/relatorios/${idPerfil}`);
   }
 }
